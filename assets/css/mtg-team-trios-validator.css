@@ -1,0 +1,112 @@
+.mtg-tool {
+    --mtg-success: #3fb950;
+    --mtg-success-bg: rgba(63, 185, 80, 0.12);
+    --mtg-success-border: rgba(63, 185, 80, 0.45);
+    --mtg-error: #f85149;
+    --mtg-error-bg: rgba(248, 81, 73, 0.12);
+    --mtg-error-border: rgba(248, 81, 73, 0.45);
+
+    align-items: stretch;
+    text-align: left;
+    padding: 2rem;
+}
+
+.mtg-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+}
+
+.mtg-header h2 {
+    margin: 0;
+    color: #efefef;
+}
+
+.mtg-header p {
+    margin: 0;
+    color: #8b949e;
+    line-height: 1.6;
+}
+
+.deck-inputs {
+    display: flex;
+    flex-direction: column;
+}
+
+.mtg-tool .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.mtg-tool .tool-textarea {
+    min-height: 180px;
+    margin-bottom: 0;
+}
+
+.mtg-actions {
+    margin-bottom: 1.5rem;
+}
+
+.validation-results {
+    display: none;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.validation-results.visible {
+    display: flex;
+}
+
+.validation-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    border: 1px solid;
+    border-left-width: 4px;
+}
+
+.validation-card i {
+    margin-top: 0.15rem;
+    font-size: 1.1rem;
+}
+
+.validation-card p {
+    margin: 0;
+    color: #efefef;
+    line-height: 1.5;
+    font-size: 0.95rem;
+    word-break: break-word;
+}
+
+.validation-card.success {
+    background-color: var(--mtg-success-bg);
+    border-color: var(--mtg-success-border);
+    border-left-color: var(--mtg-success);
+}
+
+.validation-card.success i {
+    color: var(--mtg-success);
+}
+
+.validation-card.error {
+    background-color: var(--mtg-error-bg);
+    border-color: var(--mtg-error-border);
+    border-left-color: var(--mtg-error);
+}
+
+.validation-card.error i {
+    color: var(--mtg-error);
+}
+
+@media (max-width: 600px) {
+    .mtg-tool {
+        padding: 1.5rem 1rem;
+    }
+
+    .validation-card {
+        padding: 0.9rem 1rem;
+    }
+}
