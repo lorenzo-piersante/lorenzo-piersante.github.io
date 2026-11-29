@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTG Team Trios Validator - Lorenzo Piersante</title>
+    <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/mtg-team-trios-validator.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div class="container">
+    <aside class="sidebar">
+        <div class="profile">
+            <img src="../assets/images/avatar.jpg" alt="Lorenzo Piersante" class="avatar">
+            <h1>Lorenzo Piersante</h1>
+            <p class="description">Building my own little website, work in progress...</p>
+        </div>
+        <nav>
+            <ul>
+                <li>
+                    <a href="../index.html">
+                        <i class="fa-solid fa-house"></i>
+                        HOME
+                    </a>
+                </li>
+                <li>
+                    <a href="../articles.html">
+                        <i class="fa-solid fa-pen-clip"></i>
+                        ARTICLES
+                    </a>
+                </li>
+                <li>
+                    <a href="../tools.html" class="active">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                        TOOLS
+                    </a>
+                </li>
+                <li>
+                    <a href="../about.html">
+                        <i class="fa-solid fa-circle-info"></i>
+                        ABOUT
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="https://github.com/lorenzo-piersante" target="_blank" aria-label="GitHub">
+                <i class="fa-brands fa-github"></i>
+            </a>
+            <a href="https://linkedin.com/in/lorenzopiersante" target="_blank" aria-label="LinkedIn">
+                <i class="fa-brands fa-linkedin"></i>
+            </a>
+        </div>
+    </aside>
+
+    <main class="content">
+        <div class="main-column">
+            <div class="page-header">
+                <a href="../tools.html" class="breadcrumb-link">Tools</a> / MTG Team Trios Validator
+            </div>
+
+            <div class="tool-display-container mtg-tool">
+                <div class="mtg-header">
+                    <i class="fa-solid fa-dragon tool-display-icon"></i>
+                    <h2>MTG Team Trios Validator</h2>
+                    <p>
+                        Paste three decklists to check them against Team Trios rules.
+                    </p>
+                </div>
+
+                <div class="deck-inputs">
+                    <div class="form-group">
+                        <label for="player-1-deck">Player 1 Decklist</label>
+                        <textarea id="player-1-deck" class="tool-textarea" spellcheck="false"
+                                  placeholder="4 Lightning Bolt&#10;20 Mountain&#10;&#10;SIDEBOARD:&#10;2 Smash to Smithereens"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="player-2-deck">Player 2 Decklist</label>
+                        <textarea id="player-2-deck" class="tool-textarea" spellcheck="false"
+                                  placeholder="4 Counterspell&#10;20 Island&#10;&#10;SIDEBOARD:&#10;2 Hydroblast"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="player-3-deck">Player 3 Decklist</label>
+                        <textarea id="player-3-deck" class="tool-textarea" spellcheck="false"
+                                  placeholder="4 Thoughtseize&#10;20 Swamp&#10;&#10;SIDEBOARD:&#10;2 Duress"></textarea>
+                    </div>
+                </div>
+
+                <div class="button-group mtg-actions">
+                    <button id="validate-button" class="action-button primary">
+                        <i class="fa-solid fa-check-double"></i>
+                        Validate
+                    </button>
+                    <button id="clear-button" class="action-button">
+                        <i class="fa-solid fa-trash-can"></i>
+                        Clear
+                    </button>
+                </div>
+
+                <div id="validation-results" class="validation-results" aria-live="polite"></div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="../assets/js/mtg-team-trios-validator.js" defer></script>
+</body>
+</html>
