@@ -1,0 +1,90 @@
+name: Update LPI tournaments data
+
+on:
+  schedule:
+    # Refresh the snapshot every 30 minutes.
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lpi-tournaments-data
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch tournaments from the LPI API
+        run: |
+          mkdir -p assets/data
+          tmp_file="$(mktemp)"
+          curl --fail --silent --show-error --compressed --max-time 30 \
+            -H 'User-Agent: Mozilla/5.0 (compatible; lorenzo-piersante.github.io update bot)' \
+            'https://www.elmariachistudios.it/ws/tournaments?upcoming=false' \
+            -o "$tmp_file"
+          python3 - "$tmp_file" <<'PY'
+          import datetime
+          import json
+          import sys
+
+          with open(sys.argv[1], encoding='utf-8') as handle:
+              payload = json.load(handle)
+
+          tournaments = payload.get('payLoad')
+          if not isinstance(tournaments, list) or not tournaments:
+              raise SystemExit('Unexpected API response: payLoad is missing or empty')
+
+          path = 'assets/data/lpi-tournaments.json'
+
+          try:
+              with open(path, encoding='utf-8') as handle:
+                  previous = json.load(handle)
+          except (OSError, json.JSONDecodeError):
+              previous = None
+
+          fetched_at = (
+              datetime.datetime.now(datetime.timezone.utc)
+              .isoformat(timespec='seconds')
+              .replace('+00:00', 'Z')
+          )
+
+          # Keep the previous timestamp when nothing changed, so the workflow
+          # does not create a commit on every run.
+          if (
+              isinstance(previous, dict)
+              and previous.get('payLoad') == tournaments
+              and previous.get('fetchedAt')
+          ):
+              fetched_at = previous['fetchedAt']
+
+          snapshot = {
+              'fetchedAt': fetched_at,
+              'source': 'https://www.elmariachistudios.it/ws/tournaments?upcoming=false',
+              'payLoad': tournaments,
+          }
+
+          with open(path, 'w', encoding='utf-8') as handle:
+              json.dump(snapshot, handle, ensure_ascii=False, separators=(',', ':'))
+              handle.write('\n')
+
+          print(f'Saved {len(tournaments)} tournaments')
+          PY
+
+      - name: Commit changes
+        run: |
+          if [ -z "$(git status --porcelain -- assets/data/lpi-tournaments.json)" ]; then
+            echo 'Tournament data is unchanged'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add assets/data/lpi-tournaments.json
+          git commit -m 'Update LPI tournaments data'
+          git push

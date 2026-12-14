@@ -1,0 +1,239 @@
+.lpi-tool {
+    --lpi-bg: #1b1b1e;
+    --lpi-surface: #252529;
+    --lpi-border: #30363d;
+    --lpi-text: #efefef;
+    --lpi-muted: #8b949e;
+    --lpi-accent: #58a6ff;
+    --lpi-error: #f85149;
+
+    align-items: stretch;
+    text-align: left;
+    padding: 2rem;
+}
+
+.lpi-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+}
+
+.lpi-header h2 {
+    margin: 0;
+    color: var(--lpi-text);
+}
+
+.lpi-header p {
+    margin: 0;
+    color: var(--lpi-muted);
+    line-height: 1.6;
+}
+
+.lpi-status {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--lpi-muted);
+}
+
+.lpi-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.lpi-list[aria-busy="true"]:empty::after {
+    content: "Loading tournaments...";
+    padding: 2rem 0;
+    text-align: center;
+    color: var(--lpi-muted);
+}
+
+.lpi-card {
+    display: flex;
+    gap: 1rem;
+    background-color: var(--lpi-bg);
+    border: 1px solid var(--lpi-border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s;
+}
+
+.lpi-card:hover {
+    border-color: var(--lpi-accent);
+}
+
+.lpi-card:hover .lpi-title {
+    color: var(--lpi-accent);
+}
+
+.lpi-card:focus-visible {
+    outline: 2px solid var(--lpi-accent);
+    outline-offset: 2px;
+}
+
+.lpi-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 68px;
+    padding-right: 1rem;
+    border-right: 1px solid var(--lpi-border);
+}
+
+.lpi-day {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--lpi-text);
+    line-height: 1;
+}
+
+.lpi-month {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--lpi-accent);
+}
+
+.lpi-weekday {
+    font-size: 0.75rem;
+    color: var(--lpi-muted);
+}
+
+.lpi-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.lpi-card-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.lpi-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--lpi-text);
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+.lpi-relative {
+    flex-shrink: 0;
+    font-size: 0.78rem;
+    color: var(--lpi-accent);
+    white-space: nowrap;
+}
+
+.lpi-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.lpi-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--lpi-border);
+    border-radius: 999px;
+    background-color: var(--lpi-surface);
+    font-size: 0.78rem;
+    color: var(--lpi-muted);
+    line-height: 1.4;
+}
+
+.lpi-badge i {
+    font-size: 0.72rem;
+    color: var(--lpi-accent);
+}
+
+.lpi-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 2.5rem 1.5rem;
+    border: 1px dashed var(--lpi-border);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.lpi-message i {
+    font-size: 1.8rem;
+    color: var(--lpi-muted);
+}
+
+.lpi-message-title {
+    margin: 0;
+    color: var(--lpi-text);
+    font-weight: 600;
+}
+
+.lpi-message-text {
+    margin: 0;
+    color: var(--lpi-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    max-width: 420px;
+}
+
+.lpi-error i {
+    color: var(--lpi-error);
+}
+
+.lpi-source {
+    margin: 0;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--lpi-muted);
+}
+
+.lpi-source a {
+    color: var(--lpi-accent);
+}
+
+@media (max-width: 600px) {
+    .lpi-tool {
+        padding: 1.5rem 1rem;
+    }
+
+    .lpi-card {
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 0.9rem 1rem;
+    }
+
+    .lpi-date {
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: flex-start;
+        gap: 0.4rem;
+        min-width: 0;
+        padding: 0 0 0.5rem;
+        border-right: none;
+        border-bottom: 1px solid var(--lpi-border);
+    }
+
+    .lpi-day {
+        font-size: 1.15rem;
+    }
+
+    .lpi-card-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+}
