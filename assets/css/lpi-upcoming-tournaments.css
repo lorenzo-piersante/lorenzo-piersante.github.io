@@ -31,6 +31,24 @@
     line-height: 1.6;
 }
 
+.lpi-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.lpi-toolbar .action-button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.lpi-toolbar .action-button:disabled:hover {
+    background-color: var(--lpi-border);
+    border-color: #444c56;
+}
+
 .lpi-status {
     margin: 0;
     font-size: 0.85rem;
@@ -208,6 +226,15 @@
 @media (max-width: 600px) {
     .lpi-tool {
         padding: 1.5rem 1rem;
+    }
+
+    .lpi-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .lpi-toolbar .action-button {
+        justify-content: center;
     }
 
     .lpi-card {

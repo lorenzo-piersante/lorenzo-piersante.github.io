@@ -4,6 +4,10 @@
 const DATA_URL = '../assets/data/lpi-tournaments.json';
 const ROME_TIME_ZONE = 'Europe/Rome';
 const DATA_STALE_MS = 48 * 60 * 60 * 1000;
+const CALENDAR_NAME = 'LPI Upcoming Tournaments';
+const ICS_FILE_NAME = 'lpi-upcoming-tournaments.ics';
+
+let upcomingTournaments = [];
 
 const datePartsFormatter = new Intl.DateTimeFormat('en-GB', {
     timeZone: ROME_TIME_ZONE,
@@ -84,6 +88,124 @@ function getUpcomingTournaments(tournaments) {
         .sort((a, b) => new Date(a.date) - new Date(b.date));
 }
 
+function escapeIcsText(value) {
+    return String(value)
+        .replace(/\\/g, '\\\\')
+        .replace(/\r\n|\r|\n/g, '\\n')
+        .replace(/;/g, '\\;')
+        .replace(/,/g, '\\,');
+}
+
+function foldIcsLine(line) {
+    // RFC 5545: lines must not be longer than 75 octets. Continuation lines
+    // include a leading space, so they can only hold 74 octets of content.
+    const encoder = new TextEncoder();
+    let folded = '';
+    let current = '';
+    let limit = 75;
+
+    for (const character of line) {
+        const candidate = current + character;
+        if (encoder.encode(candidate).length > limit) {
+            folded += `${current}\r\n `;
+            current = character;
+            limit = 74;
+        } else {
+            current = candidate;
+        }
+    }
+
+    return folded + current;
+}
+
+function addDaysToIcsDate(dateKey, days) {
+    const timestamp = Date.parse(`${dateKey}T00:00:00Z`) + days * 86400000;
+    return new Date(timestamp).toISOString().slice(0, 10).replace(/-/g, '');
+}
+
+function formatIcsTimestamp(date) {
+    return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+}
+
+function buildIcs(tournaments, generatedAt) {
+    const timestamp = formatIcsTimestamp(generatedAt);
+    const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Lorenzo Piersante//LPI Upcoming Tournaments//EN',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        `X-WR-CALNAME:${escapeIcsText(CALENDAR_NAME)}`,
+        `X-WR-TIMEZONE:${ROME_TIME_ZONE}`
+    ];
+
+    tournaments.forEach((tournament) => {
+        const date = new Date(tournament.date);
+        const dateKey = getRomeDateKey(date);
+        const leagueName = tournament.leagueInfos ? tournament.leagueInfos.leagueName : '';
+        const place = (tournament.place || '').trim();
+        const location = [place, leagueName].filter(Boolean).join(' · ');
+        const eventUrl = `https://www.legapauperitalia.it/tournaments/${encodeURIComponent(tournament.id)}/`;
+
+        const details = [];
+        if (tournament.type && tournament.type.desc) {
+            details.push(`Type: ${tournament.type.desc}`);
+        }
+        if (tournament.playerCap) {
+            details.push(`Player cap: ${tournament.playerCap}`);
+        }
+        if (leagueName) {
+            details.push(`League: ${leagueName}`);
+        }
+        details.push(`Event page: ${eventUrl}`);
+
+        lines.push('BEGIN:VEVENT');
+        lines.push(`UID:lpi-tournament-${tournament.id}@lorenzo-piersante.github.io`);
+        lines.push(`DTSTAMP:${timestamp}`);
+        lines.push(`DTSTART;VALUE=DATE:${dateKey.replace(/-/g, '')}`);
+        lines.push(`DTEND;VALUE=DATE:${addDaysToIcsDate(dateKey, 1)}`);
+        lines.push(`SUMMARY:${escapeIcsText(tournament.name || 'LPI tournament')}`);
+        if (location) {
+            lines.push(`LOCATION:${escapeIcsText(location)}`);
+        }
+        lines.push(`DESCRIPTION:${escapeIcsText(details.join('\n'))}`);
+        lines.push(`URL:${eventUrl}`);
+        lines.push('END:VEVENT');
+    });
+
+    lines.push('END:VCALENDAR');
+
+    return `${lines.map(foldIcsLine).join('\r\n')}\r\n`;
+}
+
+function updateExportButton() {
+    const button = document.getElementById('lpi-export');
+    const count = upcomingTournaments.length;
+
+    button.disabled = count === 0;
+    button.title = count === 0
+        ? 'No upcoming tournaments to export'
+        : `Export ${count} upcoming tournament${count === 1 ? '' : 's'} to a calendar file`;
+}
+
+function downloadIcs() {
+    if (upcomingTournaments.length === 0) return;
+
+    const calendar = buildIcs(upcomingTournaments, new Date());
+    const blob = new Blob([calendar], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+
+    link.href = url;
+    link.download = ICS_FILE_NAME;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    // Keep the URL alive until the browser has started the download.
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function renderTournament(tournament, todayKey) {
     const date = new Date(tournament.date);
 
@@ -157,6 +279,12 @@ function renderMessage(iconName, title, message, extraClass) {
 
 function setLoading(isLoading) {
     document.getElementById('lpi-list').setAttribute('aria-busy', String(isLoading));
+
+    if (isLoading) {
+        document.getElementById('lpi-export').disabled = true;
+    } else {
+        updateExportButton();
+    }
 }
 
 function setStatus(text) {
@@ -223,6 +351,7 @@ function describeUpdatedAt(fetchedAt) {
 }
 
 async function loadTournaments() {
+    upcomingTournaments = [];
     setLoading(true);
     setStatus('Loading tournaments...');
 
@@ -235,6 +364,8 @@ async function loadTournaments() {
             setStatus(describeUpdatedAt(snapshot.fetchedAt));
             return;
         }
+
+        upcomingTournaments = upcoming;
 
         const todayKey = getRomeDateKey(new Date());
         const fragment = document.createDocumentFragment();
@@ -254,5 +385,6 @@ async function loadTournaments() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('lpi-export').addEventListener('click', downloadIcs);
     loadTournaments();
 });

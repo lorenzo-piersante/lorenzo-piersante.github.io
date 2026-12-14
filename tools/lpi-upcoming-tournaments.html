@@ -72,7 +72,13 @@
                     </p>
                 </div>
 
-                <p id="lpi-status" class="lpi-status" role="status" aria-live="polite">Loading tournaments...</p>
+                <div class="lpi-toolbar">
+                    <p id="lpi-status" class="lpi-status" role="status" aria-live="polite">Loading tournaments...</p>
+                    <button id="lpi-export" class="action-button" type="button" disabled>
+                        <i class="fa-solid fa-calendar-plus" aria-hidden="true"></i>
+                        Export to calendar (.ics)
+                    </button>
+                </div>
 
                 <div id="lpi-list" class="lpi-list" aria-live="polite" aria-busy="true"></div>
 
