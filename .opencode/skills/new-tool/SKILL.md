@@ -33,7 +33,7 @@ Create `tools/<slug>.html`. Copy the structure below exactly, replacing the plac
     <title>TOOL_NAME - Lorenzo Piersante</title>
     <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
     <link rel="stylesheet" href="../assets/css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 </head>
 <body>
 <div class="container">
@@ -78,6 +78,9 @@ Create `tools/<slug>.html`. Copy the structure below exactly, replacing the plac
             </a>
             <a href="https://linkedin.com/in/lorenzopiersante" target="_blank" aria-label="LinkedIn">
                 <i class="fa-brands fa-linkedin"></i>
+            </a>
+            <a href="https://x.com/lorenzoPiersant" target="_blank" aria-label="X">
+                <i class="fa-brands fa-x-twitter"></i>
             </a>
         </div>
     </aside>
