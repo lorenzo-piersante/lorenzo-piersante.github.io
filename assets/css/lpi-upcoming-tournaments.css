@@ -1,34 +1,11 @@
 .lpi-tool {
-    --lpi-bg: #1b1b1e;
-    --lpi-surface: #252529;
-    --lpi-border: #30363d;
-    --lpi-text: #efefef;
-    --lpi-muted: #8b949e;
-    --lpi-accent: #58a6ff;
-    --lpi-error: #f85149;
-
-    align-items: stretch;
-    text-align: left;
-    padding: 2rem;
-}
-
-.lpi-header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 1rem;
-}
-
-.lpi-header h2 {
-    margin: 0;
-    color: var(--lpi-text);
-}
-
-.lpi-header p {
-    margin: 0;
-    color: var(--lpi-muted);
-    line-height: 1.6;
+    --lpi-bg: var(--color-bg);
+    --lpi-surface: var(--color-surface);
+    --lpi-border: var(--color-border);
+    --lpi-text: var(--color-text);
+    --lpi-muted: var(--color-text-muted);
+    --lpi-accent: var(--color-accent);
+    --lpi-error: var(--color-danger);
 }
 
 .lpi-toolbar {
@@ -46,7 +23,7 @@
 
 .lpi-toolbar .action-button:disabled:hover {
     background-color: var(--lpi-border);
-    border-color: #444c56;
+    border-color: var(--color-border-strong);
 }
 
 .lpi-status {
@@ -164,6 +141,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
+    max-width: 100%;
     padding: 0.2rem 0.6rem;
     border: 1px solid var(--lpi-border);
     border-radius: 999px;
@@ -224,10 +202,6 @@
 }
 
 @media (max-width: 600px) {
-    .lpi-tool {
-        padding: 1.5rem 1rem;
-    }
-
     .lpi-toolbar {
         flex-direction: column;
         align-items: stretch;

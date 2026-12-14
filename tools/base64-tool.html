@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Encode text to Base64 or decode Base64 back to text, with full Unicode support.">
     <title>Base64 Tool - Lorenzo Piersante</title>
     <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
     <link rel="stylesheet" href="../assets/css/style.css">
@@ -31,7 +32,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="../tools.html" class="active">
+                    <a href="../tools.html" class="active" aria-current="page">
                         <i class="fa-solid fa-screwdriver-wrench"></i>
                         TOOLS
                     </a>
@@ -46,10 +47,10 @@
         </nav>
 
         <div class="sidebar-bottom">
-            <a href="https://github.com/lorenzo-piersante" target="_blank" aria-label="GitHub">
+            <a href="https://github.com/lorenzo-piersante" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                 <i class="fa-brands fa-github"></i>
             </a>
-            <a href="https://linkedin.com/in/lorenzopiersante" target="_blank" aria-label="LinkedIn">
+            <a href="https://linkedin.com/in/lorenzopiersante" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                 <i class="fa-brands fa-linkedin"></i>
             </a>
         </div>
@@ -61,34 +62,36 @@
                 <a href="../tools.html" class="breadcrumb-link">Tools</a> / Base64 Tool
             </div>
 
-            <div class="tool-display-container" style="align-items: stretch; text-align: left; padding: 2rem;">
-                <div style="display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 1rem;">
+            <div class="tool-display-container tool-panel">
+                <div class="tool-panel-header">
                     <i class="fa-solid fa-shield-halved tool-display-icon"></i>
                     <h2>Base64 Encoder / Decoder</h2>
                     <p>Easily convert text to Base64 format or decode it back.</p>
                 </div>
                 
+                <label for="input-text" class="visually-hidden">Text to encode or decode</label>
                 <textarea id="input-text" class="tool-textarea" placeholder="Enter text to encode or decode..."></textarea>
                 
                 <div class="button-group">
-                    <button class="action-button primary" onclick="processBase64('encode')">
+                    <button id="encode-button" class="action-button primary" type="button">
                         <i class="fa-solid fa-lock"></i>
                         Encode
                     </button>
-                    <button class="action-button primary" onclick="processBase64('decode')">
+                    <button id="decode-button" class="action-button primary" type="button">
                         <i class="fa-solid fa-lock-open"></i>
                         Decode
                     </button>
-                    <button class="action-button" onclick="clearAll()">
+                    <button id="clear-button" class="action-button" type="button">
                         <i class="fa-solid fa-trash-can"></i>
                         Clear
                     </button>
                 </div>
 
                 <div id="error-msg" class="error-message">Invalid Base64 string. Please check your input.</div>
+                <label for="output-text" class="visually-hidden">Output</label>
                 <textarea id="output-text" class="tool-textarea" readonly placeholder="Output will appear here..."></textarea>
 
-                <button class="copy-button" onclick="copyToClipboard()" style="align-self: center;">
+                <button id="copy-button" class="copy-button" type="button">
                     <i class="fa-regular fa-copy"></i>
                     Copy Output
                 </button>
@@ -97,58 +100,7 @@
     </main>
 </div>
 
-<script>
-    function processBase64(mode) {
-        const input = document.getElementById('input-text').value;
-        const outputField = document.getElementById('output-text');
-        const errorMsg = document.getElementById('error-msg');
-        
-        errorMsg.style.display = 'none';
-        
-        try {
-            if (mode === 'encode') {
-                // Unicode-safe encoding using TextEncoder and btoa
-                const bytes = new TextEncoder().encode(input);
-                const binString = Array.from(bytes, (byte) => String.fromCodePoint(byte)).join("");
-                outputField.value = btoa(binString);
-            } else {
-                // Unicode-safe decoding using atob and TextDecoder
-                const binString = atob(input);
-                const bytes = Uint8Array.from(binString, (m) => m.codePointAt(0));
-                outputField.value = new TextDecoder().decode(bytes);
-            }
-        } catch (e) {
-            if (mode === 'decode') {
-                errorMsg.style.display = 'block';
-                outputField.value = '';
-            } else {
-                console.error(e);
-            }
-        }
-    }
-
-    function clearAll() {
-        document.getElementById('input-text').value = '';
-        document.getElementById('output-text').value = '';
-        document.getElementById('error-msg').style.display = 'none';
-    }
-
-    function copyToClipboard() {
-        const outputText = document.getElementById('output-text').value;
-        if (!outputText) return;
-
-        navigator.clipboard.writeText(outputText).then(() => {
-            const btn = document.querySelector('.copy-button');
-            const originalContent = btn.innerHTML;
-            btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
-            btn.style.backgroundColor = '#2ea043';
-            
-            setTimeout(() => {
-                btn.innerHTML = originalContent;
-                btn.style.backgroundColor = '';
-            }, 2000);
-        });
-    }
-</script>
+<script src="../assets/js/clipboard.js" defer></script>
+<script src="../assets/js/base64-tool.js" defer></script>
 </body>
 </html>

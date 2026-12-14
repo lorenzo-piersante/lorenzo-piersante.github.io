@@ -48,19 +48,7 @@ function generateLoremIpsum() {
 }
 
 function copyToClipboard() {
-    if (!currentText) return;
-
-    navigator.clipboard.writeText(currentText).then(() => {
-        const button = document.getElementById('copy-button');
-        const originalContent = button.innerHTML;
-        button.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
-        button.style.backgroundColor = '#2ea043';
-
-        setTimeout(() => {
-            button.innerHTML = originalContent;
-            button.style.backgroundColor = '';
-        }, 2000);
-    });
+    copyTextToClipboard(currentText, document.getElementById('copy-button'));
 }
 
 document.addEventListener('DOMContentLoaded', () => {

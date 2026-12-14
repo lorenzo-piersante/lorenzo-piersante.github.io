@@ -1,11 +1,11 @@
 .article-page {
-    --article-text: #bcbcbc;
-    --article-heading: #efefef;
-    --article-muted: #8b949e;
-    --article-accent: #58a6ff;
-    --article-surface: #252529;
-    --article-border: #30363d;
-    --article-code-bg: #1b1b1e;
+    --article-text: var(--color-text-body);
+    --article-heading: var(--color-text);
+    --article-muted: var(--color-text-muted);
+    --article-accent: var(--color-accent);
+    --article-surface: var(--color-surface);
+    --article-border: var(--color-border);
+    --article-code-bg: var(--color-bg);
 }
 
 .article-header {
@@ -13,10 +13,10 @@
 }
 
 .article-header h1 {
-    font-size: 2rem;
-    line-height: 1.25;
+    margin: 0 0 1rem;
     color: var(--article-heading);
-    margin: 0 0 1rem 0;
+    font-size: clamp(1.6rem, 5vw, 2rem);
+    line-height: 1.25;
 }
 
 .article-meta {
@@ -37,6 +37,7 @@
     font-size: 1.05rem;
     line-height: 1.8;
     color: var(--article-text);
+    overflow-wrap: break-word;
 }
 
 .article-body p {
@@ -79,12 +80,13 @@
 }
 
 .article-body pre {
-    background-color: var(--article-code-bg);
-    border: 1px solid var(--article-border);
-    border-radius: 8px;
+    max-width: 100%;
+    margin: 0 0 1.5rem;
     padding: 1rem;
+    border: 1px solid var(--article-border);
+    border-radius: var(--radius-md);
+    background-color: var(--article-code-bg);
     overflow-x: auto;
-    margin: 0 0 1.5rem 0;
 }
 
 .article-body pre code {

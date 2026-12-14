@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Prettify and validate JSON directly in your browser, with clear error feedback.">
     <title>JSON Formatter - Lorenzo Piersante</title>
     <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
     <link rel="stylesheet" href="../assets/css/style.css">
@@ -31,7 +32,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="../tools.html" class="active">
+                    <a href="../tools.html" class="active" aria-current="page">
                         <i class="fa-solid fa-screwdriver-wrench"></i>
                         TOOLS
                     </a>
@@ -46,10 +47,10 @@
         </nav>
 
         <div class="sidebar-bottom">
-            <a href="https://github.com/lorenzo-piersante" target="_blank" aria-label="GitHub">
+            <a href="https://github.com/lorenzo-piersante" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                 <i class="fa-brands fa-github"></i>
             </a>
-            <a href="https://linkedin.com/in/lorenzopiersante" target="_blank" aria-label="LinkedIn">
+            <a href="https://linkedin.com/in/lorenzopiersante" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                 <i class="fa-brands fa-linkedin"></i>
             </a>
         </div>
@@ -61,30 +62,32 @@
                 <a href="../tools.html" class="breadcrumb-link">Tools</a> / JSON Formatter
             </div>
 
-            <div class="tool-display-container" style="align-items: stretch; text-align: left; padding: 2rem;">
-                <div style="display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 1rem;">
+            <div class="tool-display-container tool-panel">
+                <div class="tool-panel-header">
                     <i class="fa-solid fa-code tool-display-icon"></i>
                     <h2>JSON Formatter</h2>
                     <p>Prettify and validate your JSON strings.</p>
                 </div>
                 
+                <label for="input-text" class="visually-hidden">JSON to format</label>
                 <textarea id="input-text" class="tool-textarea" placeholder="Paste your minified or messy JSON here..."></textarea>
                 
                 <div class="button-group">
-                    <button class="action-button primary" onclick="formatJSON()">
+                    <button id="format-button" class="action-button primary" type="button">
                         <i class="fa-solid fa-wand-magic-sparkles"></i>
                         Format JSON
                     </button>
-                    <button class="action-button" onclick="clearAll()">
+                    <button id="clear-button" class="action-button" type="button">
                         <i class="fa-solid fa-trash-can"></i>
                         Clear
                     </button>
                 </div>
 
                 <div id="error-msg" class="error-message">Invalid JSON. Please check your input.</div>
+                <label for="output-text" class="visually-hidden">Formatted JSON output</label>
                 <textarea id="output-text" class="tool-textarea" readonly placeholder="Formatted JSON will appear here..."></textarea>
 
-                <button class="copy-button" onclick="copyToClipboard()" style="align-self: center;">
+                <button id="copy-button" class="copy-button" type="button">
                     <i class="fa-regular fa-copy"></i>
                     Copy Output
                 </button>
@@ -93,45 +96,7 @@
     </main>
 </div>
 
-<script>
-    function formatJSON() {
-        const input = document.getElementById('input-text').value;
-        const outputField = document.getElementById('output-text');
-        const errorMsg = document.getElementById('error-msg');
-        
-        errorMsg.style.display = 'none';
-        
-        try {
-            const jsonObj = JSON.parse(input);
-            outputField.value = JSON.stringify(jsonObj, null, 4);
-        } catch (e) {
-            errorMsg.style.display = 'block';
-            outputField.value = '';
-        }
-    }
-
-    function clearAll() {
-        document.getElementById('input-text').value = '';
-        document.getElementById('output-text').value = '';
-        errorMsg.style.display = 'none';
-    }
-
-    function copyToClipboard() {
-        const outputText = document.getElementById('output-text').value;
-        if (!outputText) return;
-
-        navigator.clipboard.writeText(outputText).then(() => {
-            const btn = document.querySelector('.copy-button');
-            const originalContent = btn.innerHTML;
-            btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
-            btn.style.backgroundColor = '#2ea043';
-            
-            setTimeout(() => {
-                btn.innerHTML = originalContent;
-                btn.style.backgroundColor = '';
-            }, 2000);
-        });
-    }
-</script>
+<script src="../assets/js/clipboard.js" defer></script>
+<script src="../assets/js/json-formatter.js" defer></script>
 </body>
 </html>

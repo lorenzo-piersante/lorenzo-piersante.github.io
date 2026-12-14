@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Generate a random version 4 UUID in the browser and copy it to the clipboard.">
     <title>UUID Generator - Lorenzo Piersante</title>
     <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
     <link rel="stylesheet" href="../assets/css/style.css">
@@ -31,7 +32,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="../tools.html" class="active">
+                    <a href="../tools.html" class="active" aria-current="page">
                         <i class="fa-solid fa-screwdriver-wrench"></i>
                         TOOLS
                     </a>
@@ -46,10 +47,10 @@
         </nav>
 
         <div class="sidebar-bottom">
-            <a href="https://github.com/lorenzo-piersante" target="_blank" aria-label="GitHub">
+            <a href="https://github.com/lorenzo-piersante" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                 <i class="fa-brands fa-github"></i>
             </a>
-            <a href="https://linkedin.com/in/lorenzopiersante" target="_blank" aria-label="LinkedIn">
+            <a href="https://linkedin.com/in/lorenzopiersante" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                 <i class="fa-brands fa-linkedin"></i>
             </a>
         </div>
@@ -70,7 +71,7 @@
                     <!-- UUID will be inserted here -->
                 </div>
 
-                <button class="copy-button" onclick="copyToClipboard()">
+                <button id="copy-button" class="copy-button" type="button">
                     <i class="fa-regular fa-copy"></i>
                     Copy to Clipboard
                 </button>
@@ -79,28 +80,7 @@
     </main>
 </div>
 
-<script>
-    function generateUUID() {
-        document.getElementById('uuid-display').innerText = crypto.randomUUID();
-    }
-
-    function copyToClipboard() {
-        const uuidText = document.getElementById('uuid-display').innerText;
-        navigator.clipboard.writeText(uuidText).then(() => {
-            const btn = document.querySelector('.copy-button');
-            const originalContent = btn.innerHTML;
-            btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
-            btn.style.backgroundColor = '#2ea043';
-            
-            setTimeout(() => {
-                btn.innerHTML = originalContent;
-                btn.style.backgroundColor = '';
-            }, 2000);
-        });
-    }
-
-    // Generate on load
-    window.onload = generateUUID;
-</script>
+<script src="../assets/js/clipboard.js" defer></script>
+<script src="../assets/js/uuid-generator.js" defer></script>
 </body>
 </html>

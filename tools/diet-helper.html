@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculate your Basal Metabolic Rate (BMR) and estimated daily maintenance calories (TDEE).">
     <title>Maintenance Calories Calculator - Lorenzo Piersante</title>
     <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
     <link rel="stylesheet" href="../assets/css/style.css">
@@ -31,7 +32,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="../tools.html" class="active">
+                    <a href="../tools.html" class="active" aria-current="page">
                         <i class="fa-solid fa-screwdriver-wrench"></i>
                         TOOLS
                     </a>
@@ -46,10 +47,10 @@
         </nav>
 
         <div class="sidebar-bottom">
-            <a href="https://github.com/lorenzo-piersante" target="_blank" aria-label="GitHub">
+            <a href="https://github.com/lorenzo-piersante" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                 <i class="fa-brands fa-github"></i>
             </a>
-            <a href="https://linkedin.com/in/lorenzopiersante" target="_blank" aria-label="LinkedIn">
+            <a href="https://linkedin.com/in/lorenzopiersante" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                 <i class="fa-brands fa-linkedin"></i>
             </a>
         </div>
@@ -61,13 +62,13 @@
                 <a href="../tools.html" class="breadcrumb-link">Tools</a> / Diet Helper
             </div>
 
-            <section class="hero-section" style="padding: 2rem 0; margin-bottom: 2rem;">
-                <h2 style="font-size: 2rem;">Maintenance Calories Calculator</h2>
+            <section class="hero-section hero-compact">
+                <h2>Maintenance Calories Calculator</h2>
                 <p>
                     The <strong>BMR (Basal Metabolic Rate)</strong> is the number of calories
                     your body burns at rest to maintain vital functions like breathing and circulation.
                 </p>
-                <p style="margin-top: 1rem">
+                <p>
                     The <strong>TDEE (Total Daily Energy Expenditure)</strong> represents the calories
                     needed to maintain your current weight given your activity level.
                 </p>
@@ -75,8 +76,8 @@
 
             <div class="calculator-form">
                 <form id="dietForm">
-                    <div class="form-group">
-                        <label>Sex</label>
+                    <fieldset class="form-group radio-fieldset">
+                        <legend>Sex</legend>
                         <div class="radio-group">
                             <label class="radio-option">
                                 <input type="radio" name="sex" value="male" checked> Male
@@ -85,7 +86,7 @@
                                 <input type="radio" name="sex" value="female"> Female
                             </label>
                         </div>
-                    </div>
+                    </fieldset>
 
                     <div class="form-group">
                         <label for="weight">Weight (kg)</label>
@@ -112,7 +113,7 @@
                         </select>
                     </div>
 
-                    <button type="submit" class="action-button primary" style="width: 100%; justify-content: center; margin-top: 1rem;">
+                    <button type="submit" class="action-button primary button-block">
                         <i class="fa-solid fa-calculator"></i> Calculate Maintenance
                     </button>
                 </form>
@@ -134,33 +135,6 @@
     </main>
 </div>
 
-<script>
-    document.getElementById('dietForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-
-        const sex = document.querySelector('input[name="sex"]:checked').value;
-        const weight = parseFloat(document.getElementById('weight').value);
-        const height = parseFloat(document.getElementById('height').value);
-        const age = parseFloat(document.getElementById('age').value);
-        const activityMultiplier = parseFloat(document.getElementById('activity').value);
-
-        let bmr = (10 * weight) + (6.25 * height) - (5 * age);
-
-        if (sex === 'male') {
-            bmr += 5;
-        } else {
-            bmr -= 161;
-        }
-
-        const tdee = bmr * activityMultiplier;
-
-        document.getElementById('bmrValue').textContent = Math.round(bmr);
-        document.getElementById('tdeeValue').textContent = Math.round(tdee);
-        document.getElementById('result').style.display = 'block';
-        
-        // Smooth scroll to result
-        document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    });
-</script>
+<script src="../assets/js/diet-helper.js" defer></script>
 </body>
 </html>
