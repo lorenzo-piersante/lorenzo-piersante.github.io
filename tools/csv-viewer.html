@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Paste or upload CSV data and view it as a searchable, sortable table directly in your browser.">
+
+    <link rel="canonical" href="https://lorenzo-piersante.github.io/tools/csv-viewer.html">
+    <meta name="author" content="Lorenzo Piersante">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Lorenzo Piersante">
+    <meta property="og:title" content="CSV Viewer - Lorenzo Piersante">
+    <meta property="og:description" content="Paste or upload CSV data and view it as a searchable, sortable table directly in your browser.">
+    <meta property="og:url" content="https://lorenzo-piersante.github.io/tools/csv-viewer.html">
+    <meta property="og:image" content="https://lorenzo-piersante.github.io/assets/images/avatar.jpg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="CSV Viewer - Lorenzo Piersante">
+    <meta name="twitter:description" content="Paste or upload CSV data and view it as a searchable, sortable table directly in your browser.">
+    <meta name="twitter:image" content="https://lorenzo-piersante.github.io/assets/images/avatar.jpg">
+
+    <title>CSV Viewer - Lorenzo Piersante</title>
+    <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/csv-viewer.css">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "CSV Viewer",
+        "url": "https://lorenzo-piersante.github.io/tools/csv-viewer.html",
+        "description": "Paste or upload CSV data and view it as a searchable, sortable table directly in your browser.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "author": {
+            "@type": "Person",
+            "name": "Lorenzo Piersante",
+            "url": "https://lorenzo-piersante.github.io/",
+            "image": "https://lorenzo-piersante.github.io/assets/images/avatar.jpg",
+            "jobTitle": "Backend Software Engineer",
+            "sameAs": [
+                "https://github.com/lorenzo-piersante",
+                "https://linkedin.com/in/lorenzopiersante",
+                "https://x.com/lorenzoPiersant",
+                "https://medium.com/@lorenzo-piersante"
+            ]
+        }
+    }
+    </script>
+</head>
+<body>
+<div class="container">
+    <aside class="sidebar">
+        <div class="profile">
+            <img src="../assets/images/avatar.jpg" alt="Lorenzo Piersante" class="avatar">
+            <h1>Lorenzo Piersante</h1>
+            <p class="description">Building my own little website, work in progress...</p>
+        </div>
+        <nav>
+            <ul>
+                <li>
+                    <a href="../index.html">
+                        <i class="fa-solid fa-house"></i>
+                        HOME
+                    </a>
+                </li>
+                <li>
+                    <a href="../articles.html">
+                        <i class="fa-solid fa-pen-clip"></i>
+                        ARTICLES
+                    </a>
+                </li>
+                <li>
+                    <a href="../tools.html" class="active" aria-current="page">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                        TOOLS
+                    </a>
+                </li>
+                <li>
+                    <a href="../about.html">
+                        <i class="fa-solid fa-circle-info"></i>
+                        ABOUT
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="https://github.com/lorenzo-piersante" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <i class="fa-brands fa-github"></i>
+            </a>
+            <a href="https://linkedin.com/in/lorenzopiersante" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <i class="fa-brands fa-linkedin"></i>
+            </a>
+            <a href="https://x.com/lorenzoPiersant" target="_blank" rel="noopener noreferrer" aria-label="X">
+                <i class="fa-brands fa-x-twitter"></i>
+            </a>
+        </div>
+    </aside>
+
+    <main class="content">
+        <div class="main-column">
+            <div class="page-header">
+                <a href="../tools.html" class="breadcrumb-link">Tools</a> / CSV Viewer
+            </div>
+
+            <div class="tool-display-container tool-panel">
+                <div class="tool-panel-header">
+                    <i class="fa-solid fa-table-columns tool-display-icon"></i>
+                    <h2>CSV Viewer</h2>
+                    <p>Paste or upload CSV data and explore it as a table.</p>
+                </div>
+
+                <label for="csv-input" class="visually-hidden">CSV data</label>
+                <textarea id="csv-input" class="tool-textarea" placeholder="Paste CSV data here, for example:&#10;name,city,score&#10;Ada,London,98&#10;Linus,Helsinki,95"></textarea>
+
+                <div class="csv-controls">
+                    <div class="button-group csv-button-group">
+                        <button id="view-button" class="action-button primary" type="button">
+                            <i class="fa-solid fa-table-list"></i>
+                            View CSV
+                        </button>
+                        <button id="upload-button" class="action-button" type="button">
+                            <i class="fa-solid fa-upload"></i>
+                            Upload File
+                        </button>
+                        <button id="sample-button" class="action-button" type="button">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            Load Sample
+                        </button>
+                        <button id="clear-button" class="action-button" type="button">
+                            <i class="fa-solid fa-trash-can"></i>
+                            Clear
+                        </button>
+                        <input id="file-input" type="file" class="visually-hidden" accept=".csv,.tsv,.txt,text/csv,text/plain">
+                    </div>
+
+                    <div class="csv-options">
+                        <div class="form-group csv-option">
+                            <label for="delimiter-select">Delimiter</label>
+                            <select id="delimiter-select" class="form-select">
+                                <option value="auto">Auto-detect</option>
+                                <option value=",">Comma (,)</option>
+                                <option value=";">Semicolon (;)</option>
+                                <option value="&#9;">Tab</option>
+                                <option value="|">Pipe (|)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group csv-option">
+                            <label for="search-input">Search</label>
+                            <input id="search-input" class="form-input" type="search" placeholder="Filter rows..." autocomplete="off">
+                        </div>
+
+                        <label class="csv-checkbox">
+                            <input id="header-checkbox" type="checkbox" checked>
+                            <span>First row is header</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="error-msg" class="error-message" role="alert"></div>
+                <p id="csv-status" class="csv-status" aria-live="polite">Paste CSV data or upload a file to get started.</p>
+
+                <div id="table-wrapper" class="csv-table-wrapper" hidden>
+                    <table id="csv-table" class="csv-table"></table>
+                </div>
+            </div>
+        </div>
+
+        <aside class="right-sidebar">
+        </aside>
+    </main>
+</div>
+
+<script src="../assets/js/csv-viewer.js" defer></script>
+</body>
+</html>
